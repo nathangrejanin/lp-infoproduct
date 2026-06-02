@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oferta Exclusiva | Barriga Detox — Dra. Graciela Morgado</title>
+  <meta name="description"
+    content="Oferta exclusiva: Barriga Detox, programa de 21 dias da Dra. Graciela Morgado para desinchar barriga e intestino de vez.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ══ RESET ══ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* ══ TOKENS ══ */
+    :root {
+      --verde-floresta: #2D4A3E;
+      --verde-menta: #6BBF94;
+      --verde-agua: #A8D8C0;
+      --verde-claro: #E1F5EE;
+      --dourado: #C8A96E;
+      --dourado-claro: #F0E4C8;
+      --areia: #F9F6F0;
+      --areia-escura: #F0EAD6;
+      --marrom: #4A3728;
+      --marrom-medio: #7A6A5A;
+      --marrom-claro: #9A8A7A;
+      --roxo: #534AB7;
+      --roxo-claro: #EEEDFE;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--areia);
+      color: var(--marrom);
+      line-height: 1.7;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block
+    }
+
+    a {
+      text-decoration: none
+    }
+
+    /* ══ ANIMATIONS ══ */
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(200, 169, 110, 0.5)
+      }
+
+      50% {
+        box-shadow: 0 0 0 14px rgba(200, 169, 110, 0)
+      }
+    }
+
+    @keyframes soundPulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .dobra {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease
+    }
+
+    .dobra.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* ── BARRA TOPO (Urgência sticky) ── */
+    .barra-urgencia {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: var(--verde-floresta);
+      text-align: center;
+      padding: 12px 20px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--areia-escura);
+    }
+
+    .barra-urgencia span {
+      color: var(--dourado);
+      margin-right: 6px
+    }
+
+    /* ── DOBRA 1 — VSL ── */
+    .dobra-vsl {
+      background: var(--areia);
+      padding: 48px 20px 56px;
+      text-align: center
+    }
+
+    .dobra-vsl h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(28px, 5vw, 44px);
+      color: var(--marrom);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .dobra-vsl .subtitulo {
+      font-size: 16px;
+      color: var(--marrom-medio);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* Video container */
+    #video-container {
+      max-width: 720px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1a1a1a;
+      aspect-ratio: 16/9;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .play-icon {
+      margin-bottom: 12px
+    }
+
+    .video-text {
+      color: #fff;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 14px
+    }
+
+    .sound-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+      margin: 12px auto 36px;
+      color: var(--marrom-claro);
+      font-size: 13px;
+    }
+
+    .sound-hint svg {
+      animation: soundPulse 1.8s ease-in-out infinite
+    }
+
+    /* CTA wrapper */
+    .cta-wrapper {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .btn-cta-principal {
+      display: inline-block;
+      background: var(--dourado);
+      color: var(--verde-floresta);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 16px 48px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      transition: transform 0.2s, filter 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-cta-principal:hover {
+      transform: scale(1.04);
+      filter: brightness(1.08)
+    }
+
+    .btn-recusa {
+      display: inline-block;
+      background: transparent;
+      color: var(--marrom-claro);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 13px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      border: 1px solid #D4C8B0;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-recusa:hover {
+      border-color: var(--marrom-medio);
+      color: var(--marrom-medio)
+    }
+
+    /* ── DOBRA 2 — RESUMO DO PRODUTO ── */
+    .dobra-resumo {
+      background: var(--verde-floresta);
+      padding: 0 20px 40px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .dobra-resumo::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 40px solid rgba(168, 216, 192, 0.06);
+      pointer-events: none;
+    }
+
+    .dobra-resumo::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 30px solid rgba(200, 169, 110, 0.07);
+      pointer-events: none;
+    }
+
+    .resumo-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1
+    }
+
+    .resumo-text {
+      flex: 1;
+      margin-top: 140px;
+    }
+
+    .resumo-text h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(24px, 4vw, 38px);
+      color: var(--areia-escura);
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    .resumo-text p {
+      font-size: 16.5px;
+      color: rgba(240, 234, 214, 0.75);
+      line-height: 1.75;
+      margin-bottom: 14px;
+      font-weight: 300
+    }
+
+    .resumo-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .foto-autoridade {
+      flex-shrink: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 640px;
+      position: relative;
+      margin-right: -30px;
+    }
+
+    .foto-img-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .foto-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      height: 75%;
+      background: radial-gradient(ellipse, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.18) 30%, rgba(255, 255, 255, 0.06) 55%, transparent 75%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .foto-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--verde-floresta) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .foto-autoridade img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: none;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .foto-autoridade .badge-nome {
+      display: inline-block;
+      margin-top: 16px;
+      background: rgba(200, 169, 110, 0.15);
+      border: 1px solid rgba(200, 169, 110, 0.3);
+      color: var(--areia-escura);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── DOBRA 3 — ENTREGÁVEIS ── */
+    .dobra-entregaveis {
+      background: var(--areia);
+      padding: 64px 20px
+    }
+
+    .entregaveis-inner {
+      max-width: 800px;
+      margin: 0 auto
+    }
+
+    .entregavel {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--areia-escura);
+    }
+
+    .entregavel:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0
+    }
+
+    .entregavel.reverse {
+      flex-direction: row-reverse
+    }
+
+    .entregavel-img {
+      flex: 0 0 320px;
+      width: 320px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .entregavel-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .entregavel:nth-child(1) .entregavel-img img {
+      transform: scale(1.05);
+    }
+
+    .entregavel:nth-child(2) .entregavel-img img {
+      transform: scale(1.05);
+    }
+
+    .entregavel:last-child .entregavel-img {
+      flex: 0 0 320px;
+      width: 320px;
+      height: 180px;
+    }
+
+    .entregavel:last-child .entregavel-img img {
+      object-fit: contain;
+      transform: scale(1.8);
+    }
+
+    .entregavel-texto {
+      flex: 1
+    }
+
+    .entregavel-texto h3 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(20px, 3vw, 26px);
+      color: var(--marrom);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .entregavel-texto p {
+      font-size: 15px;
+      color: var(--marrom-medio);
+      line-height: 1.7;
+      font-weight: 300
+    }
+
+    /* ── DOBRA 4 — PREÇO + CTA FINAL ── */
+    .dobra-preco {
+      background: var(--verde-floresta);
+      padding: 64px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .dobra-preco::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 169, 110, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .preco-riscado {
+      font-size: 16px;
+      color: var(--verde-agua);
+      font-weight: 400;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1
+    }
+
+    .preco-riscado s {
+      text-decoration: line-through
+    }
+
+    .dobra-preco h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(24px, 4vw, 36px);
+      color: var(--areia-escura);
+      line-height: 1.25;
+      margin-bottom: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dobra-preco h2 .preco-destaque {
+      color: var(--dourado);
+      font-size: 1.2em
+    }
+
+    .dobra-preco .urgencia-texto {
+      font-size: 14px;
+      color: rgba(240, 234, 214, 0.7);
+      font-weight: 400;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dobra-preco .cta-wrapper {
+      position: relative;
+      z-index: 1
+    }
+
+    /* ── DOBRA 5 — AVISO IMPORTANTE ── */
+    .dobra-aviso {
+      background: var(--verde-floresta);
+      padding: 0 20px 64px
+    }
+
+    .aviso-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #1C3530;
+      border: 1px solid var(--dourado);
+      border-radius: 16px;
+      display: flex;
+      gap: 36px;
+      align-items: flex-start;
+      padding: 40px;
+    }
+
+    .aviso-icone {
+      flex-shrink: 0;
+      text-align: center
+    }
+
+    .aviso-icone-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--verde-floresta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      border: 1px solid rgba(200, 169, 110, 0.3);
+    }
+
+    .aviso-icone-label {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--areia-escura);
+    }
+
+    .aviso-texto {
+      flex: 1
+    }
+
+    .aviso-texto h3 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--areia-escura);
+      margin-bottom: 12px;
+    }
+
+    .aviso-texto p {
+      font-size: 14px;
+      color: rgba(240, 234, 214, 0.7);
+      line-height: 1.7;
+      margin-bottom: 14px;
+      font-weight: 300
+    }
+
+    .aviso-btn-wrap {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── RODAPÉ ── */
+    .rodape {
+      background: #1C3530;
+      padding: 48px 20px;
+      text-align: center
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .footer-logo-icon {
+      width: 40px;
+      height: 44px
+    }
+
+    .footer-logo-text {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      line-height: 1
+    }
+
+    .footer-logo-brand {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: #F0EAD6
+    }
+
+    .footer-logo-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--dourado);
+      margin: 2px 0
+    }
+
+    .footer-logo-sub {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--verde-agua);
+      letter-spacing: 4px;
+      text-transform: uppercase
+    }
+
+    .rodape p {
+      color: rgba(240, 234, 214, 0.5);
+      font-size: 12px;
+      font-weight: 400;
+      margin-bottom: 4px
+    }
+
+    .rodape a {
+      color: rgba(240, 234, 214, 0.5);
+      text-decoration: underline;
+      font-size: 12px;
+      margin: 0 6px
+    }
+
+    .rodape a:hover {
+      color: var(--areia-escura)
+    }
+
+    /* ══ RESPONSIVIDADE ══ */
+    @media(max-width:768px) {
+      .cta-wrapper {
+        flex-direction: column;
+        gap: 12px
+      }
+
+      .btn-cta-principal,
+      .btn-recusa {
+        width: 100%;
+        text-align: center
+      }
+
+      .dobra-resumo {
+        padding-top: 16px;
+        padding-bottom: 56px;
+      }
+
+      .resumo-inner {
+        flex-direction: column-reverse;
+        text-align: center;
+        align-items: center;
+        gap: 16px
+      }
+
+      .resumo-text {
+        margin-top: 0;
+      }
+
+      .resumo-text h2 {
+        font-size: 30px
+      }
+
+      .resumo-text p {
+        font-size: 15.5px;
+        line-height: 1.75;
+      }
+
+      .foto-autoridade {
+        width: 100%;
+        max-width: 100%;
+        margin-right: 0;
+        margin-left: 8%;
+      }
+
+      .foto-autoridade img {
+        width: 115%;
+        max-width: none;
+        height: auto;
+        margin-left: -7.5%;
+        margin-top: -16px;
+      }
+
+      .entregavel,
+      .entregavel.reverse {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+        margin-bottom: 36px;
+        padding-bottom: 36px;
+      }
+
+      .entregavel-img {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 320px;
+        height: 240px;
+        margin: 0 auto
+      }
+
+      .entregavel:last-child .entregavel-img {
+        height: 160px;
+      }
+
+      .aviso-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 32px 24px;
+        gap: 20px
+      }
+
+      .aviso-btn-wrap {
+        text-align: center
+      }
+
+      .aviso-btn-wrap .btn-cta-principal {
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ BARRA TOPO — Urgência sticky ══ -->
+  <div class="barra-urgencia">
+    <span>⚠️</span> Atenção: esta oferta fecha quando você sair desta página. Não atualize.
+  </div>
+
+  <!-- ══ DOBRA 1 — VSL ══ -->
+  <section class="dobra dobra-vsl">
+    <h1>Não feche esta página antes de saber disso.</h1>
+    <p class="subtitulo">Você não terá outra chance igual a essa.<br>Assista a este vídeo de 2 minutos da Dra. Graciela
+      e entenda.</p>
+
+    <!-- EMBED DO VÍDEO -->
+    <div id="video-container" style="display: block; cursor: default;">
+      <vturb-smartplayer id="vid-6a1d8632e1cf15cfe2621d29" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/df3f77ae-8965-46bd-a81b-6862b27ce421/players/6a1d8632e1cf15cfe2621d29/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+    </div>
+
+    <div class="sound-hint">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8A7A" stroke-width="2"
+        stroke-linecap="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 010 7.07" />
+        <path d="M19.07 4.93a10 10 0 010 14.14" />
+      </svg>
+      Clique para ativar o som
+    </div>
+
+    <!-- HOTMART - Sales Funnel Widget -->
+    <!--- sales funnel container --->
+    <div id="hotmart-sales-funnel"></div>
+
+    <!--- script load and setup --->
+    <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+    <script>
+    checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+    </script>
+    <!-- HOTMART - Sales Funnel Widget -->
+
+
+  </section>
+
+  <!-- ══ DOBRA 2 — RESUMO DO PRODUTO ══ -->
+  <section class="dobra dobra-resumo">
+    <div class="resumo-inner">
+      <div class="resumo-text">
+        <h2>21 dias de detox para você desinchar de vez sua barriga e intestino.</h2>
+        <p>Você já passou por isso antes: melhora, relaxa um pouco, e a barriga volta. O SOS Barriga vai te ajudar a
+          interromper essa crise, mas ela vai voltar se o seu intestino continuar inflamado e sem você saber o que te
+          faz mal de verdade.</p>
+        <p>No Barriga Detox, em 21 dias você vai identificar gatilhos pessoais, reorganizar a microbiota e construir uma
+          rotina que o seu corpo consegue manter. Essa oferta fecha quando você sair dessa página, e essa condição
+          especial existe porque você acabou de provar que quer mudar de verdade.</p>
+      </div>
+      <div class="foto-autoridade">
+        <div class="foto-img-wrap">
+          <img src="https://dragracielamorgado.com.br/wp-content/uploads/2026/05/graciela_upsell.webp"
+            alt="Dra. Graciela Morgado">
+        </div>
+        <div class="badge-nome">Dra. Graciela Morgado · Médica Ginecologista</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DOBRA 3 — ENTREGÁVEIS ══ -->
+  <section class="dobra dobra-entregaveis">
+    <div class="entregaveis-inner">
+
+      <!-- Entregável 1 — imagem à esquerda -->
+      <div class="entregavel">
+        <div class="entregavel-img">
+          <img src="https://dragracielamorgado.com.br/wp-content/uploads/2026/05/phone_ebook.png"
+            alt="Manual Guiado Barriga Detox">
+        </div>
+        <div class="entregavel-texto">
+          <h3>Manual Guiado para o Plano Detox da Barriga</h3>
+          <p>Você recebe, com acesso imediato, 30 conteúdos exclusivos organizados dia a dia para desinchar o intestino,
+            eliminar os gatilhos que ninguém te contou e manter o resultado sem esforço.</p>
+          <p>Linguagem simples, aplicação rápida e um resultado que você sente antes de terminar a primeira semana.</p>
+        </div>
+      </div>
+
+      <!-- Entregável 2 — imagem à direita -->
+      <div class="entregavel reverse">
+        <div class="entregavel-img">
+          <img src="https://dragracielamorgado.com.br/wp-content/uploads/2026/05/barrigadetox_calendar-scaled.jpeg"
+            alt="Planner Detox 21 Dias">
+        </div>
+        <div class="entregavel-texto">
+          <h3>Planner Detox: Os 21 Dias Guiados</h3>
+          <p>Um material para imprimir, colar na geladeira e seguir sem precisar pensar.</p>
+          <p>Cada dia das 3 semanas já está organizado para você: o que priorizar, o que evitar e o pequeno ritual do
+            dia — tudo em uma folha.</p>
+        </div>
+      </div>
+
+      <!-- Entregável 3 — imagem à esquerda -->
+      <div class="entregavel">
+        <div class="entregavel-img">
+          <img src="https://dragracielamorgado.com.br/wp-content/uploads/2026/05/infinite_symbol-scaled.png"
+            alt="Acesso Vitalício Barriga Detox">
+        </div>
+        <div class="entregavel-texto">
+          <h3>Acesso Vitalício ao Plano Detox da Barriga</h3>
+          <p>Uma vez dentro, você fica para sempre. Toda atualização, todo conteúdo novo e cada protocolo que a Dra.
+            Graciela adicionar ao plano entra direto na sua conta, sem pagar nada a mais, sem prazo para expirar.</p>
+          <p>Porque o seu intestino vai mudar, a sua rotina vai mudar, e o plano precisa acompanhar você em cada fase.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ DOBRA 4 — ANCORAGEM DE PREÇO + CTA FINAL ══ -->
+  <section class="dobra dobra-preco">
+    <p class="preco-riscado">Fora desta página, tudo isso custa <s>R$597</s>…</p>
+    <h2>Mas aqui nesta página você consegue acesso vitalício por apenas <span class="preco-destaque">R$297</span>.</h2>
+    <p class="urgencia-texto">Depois de sair dessa página você não terá acesso a esse preço novamente.</p>
+    <div class="cta-wrapper">
+      <a href="#hotmart-sales-funnel" class="btn-cta-principal" id="cta-bottom">QUERO APROVEITAR</a>
+      <a href="https://dragracielamorgado.com.br/recusa-barriga-detox/" class="btn-recusa">VOU RECUSAR</a>
+    </div>
+  </section>
+
+  <!-- ══ DOBRA 5 — AVISO IMPORTANTE ══ -->
+  <section class="dobra dobra-aviso" id="recusa">
+    <div class="aviso-card">
+      <div class="aviso-icone">
+        <div class="aviso-icone-circle">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+        <div class="aviso-icone-label">Aviso importante</div>
+      </div>
+      <div class="aviso-texto">
+        <h3>As vagas para o Barriga Detox são verdadeiramente limitadas.</h3>
+        <p>Tornando-se aluna você terá acesso a uma sessão de mentoria em grupo com a Dra. Graciela, onde garante que
+          todas consigam ser atendidas — as vagas são limitadas.</p>
+        <p>Não deixe de tomar a sua decisão agora para ter o acompanhamento de perto por algumas horas.</p>
+      </div> <!-- fecha aviso-texto -->
+    </div> <!-- fecha aviso-card -->
+    <div class="aviso-btn-wrap">
+      <a href="#hotmart-sales-funnel" class="btn-cta-principal" id="cta-final">RESERVAR MINHA VAGA AGORA</a>
+    </div>
+  </section>
+
+  <!-- ══ RODAPÉ ══ -->
+  <footer class="rodape">
+    <div class="footer-logo">
+      <div class="footer-logo-icon">
+        <svg viewBox="0 0 48 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="24" fill="#2D4A3E" />
+          <path d="M24 6 C33 10, 38 17, 37 26 C36 35, 30 40, 24 41 C18 40, 12 35, 11 26 C10 17, 15 10, 24 6 Z"
+            fill="#6BBF94" />
+          <line x1="24" y1="9" x2="24" y2="38" stroke="#2D4A3E" stroke-width="2" stroke-linecap="round" />
+          <line x1="24" y1="17" x2="17" y2="22" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"
+            opacity="0.7" />
+          <line x1="24" y1="17" x2="31" y2="22" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"
+            opacity="0.7" />
+          <line x1="24" y1="27" x2="15" y2="32" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"
+            opacity="0.7" />
+          <line x1="24" y1="27" x2="33" y2="32" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"
+            opacity="0.7" />
+          <ellipse cx="24" cy="46" rx="4" ry="5.5" fill="#A8D8C0" />
+        </svg>
+      </div>
+      <div class="footer-logo-text">
+        <span class="footer-logo-brand">Barriga</span>
+        <div class="footer-logo-divider"></div>
+        <span class="footer-logo-sub">DETOX</span>
+      </div>
+    </div>
+    <p>© 2026 Barriga Detox · Dra. Graciela Morgado · Todos os direitos reservados</p>
+    <p><a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a></p>
+  </footer>
+
+  <script>
+    /* ── Intersection Observer — fade-in das dobras ── */
+    (function () {
+      var dobras = document.querySelectorAll('.dobra');
+      if (!dobras.length) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) }
+        });
+      }, { threshold: 0.12 });
+      dobras.forEach(function (d, i) { d.style.transitionDelay = (i * 0.1) + 's'; obs.observe(d) });
+    })();
+  </script>
+</body>
+
+</html>

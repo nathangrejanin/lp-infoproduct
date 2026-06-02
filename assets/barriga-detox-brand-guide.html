@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barriga Detox — Brand Guide & Identidade Visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde-floresta:  #2D4A3E;
+    --verde-menta:     #6BBF94;
+    --verde-agua:      #A8D8C0;
+    --verde-claro:     #E1F5EE;
+    --dourado:         #C8A96E;
+    --dourado-claro:   #F0E4C8;
+    --areia:           #F9F6F0;
+    --areia-escura:    #F0EAD6;
+    --marrom:          #4A3728;
+    --marrom-medio:    #7A6A5A;
+    --marrom-claro:    #9A8A7A;
+    --branco:          #FFFFFF;
+    --roxo:            #534AB7;
+    --roxo-claro:      #EEEDFE;
+    --font-serif:      'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-sans:       'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--areia);
+    color: var(--marrom);
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .brand-header {
+    background: var(--verde-floresta);
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 40px solid rgba(168,216,192,0.08);
+  }
+  .brand-header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 30px solid rgba(200,169,110,0.10);
+  }
+  .header-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--verde-agua);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .logo-icon {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid rgba(168,216,192,0.3);
+  }
+  .logo-icon svg { width: 48px; height: 48px; }
+  .logo-text-group { text-align: left; }
+  .logo-brand {
+    font-family: var(--font-serif);
+    font-size: 42px;
+    font-weight: 700;
+    color: #F0EAD6;
+    letter-spacing: 0.5px;
+    line-height: 1;
+  }
+  .logo-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--dourado);
+    margin: 6px 0;
+  }
+  .logo-sub {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--verde-agua);
+    letter-spacing: 10px;
+  }
+  .logo-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: rgba(168,216,192,0.6);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .header-desc {
+    color: rgba(240,234,214,0.7);
+    font-size: 14px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 60px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--marrom-claro);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--areia-escura);
+  }
+
+  /* ── PALETTE ── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+  }
+  .color-swatch {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 0.5px solid rgba(0,0,0,0.06);
+  }
+  .swatch-color {
+    height: 80px;
+    width: 100%;
+  }
+  .swatch-info {
+    padding: 10px 12px;
+    background: #fff;
+  }
+  .swatch-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--marrom);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .swatch-hex {
+    font-size: 10px;
+    color: var(--marrom-claro);
+    font-family: monospace;
+    letter-spacing: 0.5px;
+  }
+  .swatch-role {
+    font-size: 9px;
+    color: var(--marrom-claro);
+    margin-top: 3px;
+    display: block;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .type-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .type-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    border: 0.5px solid var(--areia-escura);
+  }
+  .type-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--marrom-claro);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .type-sample-heading {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--verde-floresta);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .type-sample-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--dourado);
+    margin-bottom: 8px;
+  }
+  .type-meta {
+    font-size: 11px;
+    color: var(--marrom-claro);
+    margin-top: 12px;
+    border-top: 0.5px solid var(--areia-escura);
+    padding-top: 12px;
+  }
+  .type-sample-body {
+    font-size: 15px;
+    color: var(--marrom);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .type-sample-ui {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--verde-floresta);
+  }
+
+  /* ── LOGO VARIATIONS ── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .logo-card {
+    border-radius: 16px;
+    padding: 36px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0.5px solid rgba(0,0,0,0.06);
+    min-height: 200px;
+  }
+  .logo-card.light { background: #FFFFFF; }
+  .logo-card.dark  { background: var(--verde-floresta); }
+  .logo-card.sand  { background: var(--areia-escura); }
+
+  .lc-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 4px;
+  }
+  .lc-brand {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .lc-line { width: 130px; height: 1px; background: var(--dourado); }
+  .lc-sub  { font-family: var(--font-sans); font-size: 12px; font-weight: 300; letter-spacing: 6px; }
+  .lc-tag  { font-size: 8px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; }
+  .logo-var-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 8px;
+    color: var(--marrom-claro);
+  }
+
+  /* ── COMPONENTS ── */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .comp-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    border: 0.5px solid var(--areia-escura);
+  }
+  .comp-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--marrom-claro);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--verde-floresta);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 14px 36px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    margin-bottom: 12px;
+    width: 100%;
+    text-align: center;
+  }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--verde-floresta);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 13px 36px;
+    border-radius: 50px;
+    border: 1.5px solid var(--verde-floresta);
+    cursor: pointer;
+    margin-bottom: 12px;
+    width: 100%;
+    text-align: center;
+  }
+  .btn-gold {
+    display: inline-block;
+    background: var(--dourado);
+    color: var(--marrom);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-right: 6px;
+    margin-bottom: 8px;
+  }
+  .badge-green { background: var(--verde-claro); color: var(--verde-floresta); }
+  .badge-gold  { background: var(--dourado-claro); color: #8B6A28; }
+  .badge-sand  { background: var(--areia-escura); color: var(--marrom-medio); }
+
+  .phase-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .phase-pill {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .phase-1 { background: var(--verde-claro); color: var(--verde-floresta); }
+  .phase-2 { background: var(--roxo-claro); color: var(--roxo); }
+  .phase-3 { background: var(--dourado-claro); color: #8B6A28; }
+
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--areia-escura);
+    font-size: 13px;
+    color: var(--marrom);
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--verde-floresta);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-dot::after {
+    content: '';
+    width: 6px; height: 4px;
+    border-left: 1.5px solid #fff;
+    border-bottom: 1.5px solid #fff;
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  /* ── LANDING PREVIEW ── */
+  .lp-preview {
+    background: var(--verde-floresta);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-top: 16px;
+  }
+  .lp-hero {
+    padding: 60px 48px;
+    text-align: center;
+    position: relative;
+  }
+  .lp-badge {
+    display: inline-block;
+    background: rgba(168,216,192,0.15);
+    border: 0.5px solid rgba(168,216,192,0.4);
+    color: var(--verde-agua);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+  }
+  .lp-h1 {
+    font-family: var(--font-serif);
+    font-size: 44px;
+    font-weight: 700;
+    color: #F0EAD6;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .lp-h1 span { color: var(--verde-menta); font-style: italic; }
+  .lp-p {
+    font-size: 16px;
+    color: rgba(240,234,214,0.7);
+    max-width: 440px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+  .lp-cta {
+    display: inline-block;
+    background: var(--dourado);
+    color: var(--marrom);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 16px 48px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+  }
+  .lp-divider { height: 1px; background: rgba(168,216,192,0.15); }
+  .lp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 32px 48px;
+    gap: 0;
+  }
+  .lp-stat {
+    text-align: center;
+    padding: 0 20px;
+    border-right: 0.5px solid rgba(168,216,192,0.15);
+  }
+  .lp-stat:last-child { border-right: none; }
+  .lp-stat-num {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--verde-menta);
+    display: block;
+  }
+  .lp-stat-label {
+    font-size: 12px;
+    color: rgba(240,234,214,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* ── FOOTER ── */
+  .guide-footer {
+    background: var(--marrom);
+    padding: 40px;
+    text-align: center;
+  }
+  .guide-footer p { color: rgba(240,234,214,0.5); font-size: 12px; }
+  .guide-footer strong { color: var(--dourado); }
+
+  @media (max-width: 640px) {
+    .type-row, .logo-grid, .comp-grid { grid-template-columns: 1fr; }
+    .lp-stats { grid-template-columns: 1fr; }
+    .lp-hero { padding: 40px 24px; }
+    .lp-h1 { font-size: 30px; }
+    .section { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER: Logo em destaque -->
+<header class="brand-header">
+  <div class="header-label">Identidade Visual</div>
+  <div class="header-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 48 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4 C33 8, 38 15, 37 24 C36 33, 30 38, 24 39 C18 38, 12 33, 11 24 C10 15, 15 8, 24 4 Z" fill="#6BBF94"/>
+        <line x1="24" y1="7" x2="24" y2="36" stroke="#2D4A3E" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="15" x2="18" y2="20" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <line x1="24" y1="15" x2="30" y2="20" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <line x1="24" y1="24" x2="16" y2="29" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <line x1="24" y1="24" x2="32" y2="29" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <ellipse cx="24" cy="43" rx="4" ry="6" fill="#A8D8C0"/>
+      </svg>
+    </div>
+    <div class="logo-text-group">
+      <div class="logo-brand">Barriga</div>
+      <div class="logo-divider"></div>
+      <div class="logo-sub">DETOX</div>
+      <div class="logo-tag">Programa 21 Dias</div>
+    </div>
+  </div>
+  <p class="header-desc">Guia de identidade visual para Landing Page e infoprodutos</p>
+</header>
+
+<!-- PALETA DE CORES -->
+<section class="section">
+  <div class="section-title">Paleta de cores</div>
+  <div class="palette-grid">
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#2D4A3E;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Verde Floresta</span>
+        <span class="swatch-hex">#2D4A3E</span>
+        <span class="swatch-role">Cor primária · Fundos principais</span>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#6BBF94;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Verde Menta</span>
+        <span class="swatch-hex">#6BBF94</span>
+        <span class="swatch-role">Destaque · Ícones · Acento</span>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#A8D8C0;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Verde Água</span>
+        <span class="swatch-hex">#A8D8C0</span>
+        <span class="swatch-role">Badges · Fundos suaves</span>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#C8A96E;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Dourado</span>
+        <span class="swatch-hex">#C8A96E</span>
+        <span class="swatch-role">CTA · Divisores · Premium</span>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#F0EAD6; border-bottom: 0.5px solid #D4C8B0;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Areia</span>
+        <span class="swatch-hex">#F0EAD6</span>
+        <span class="swatch-role">Texto claro · Fundo hero</span>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#4A3728;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Marrom</span>
+        <span class="swatch-hex">#4A3728</span>
+        <span class="swatch-role">Texto corpo · Títulos secundários</span>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#534AB7;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Roxo</span>
+        <span class="swatch-hex">#534AB7</span>
+        <span class="swatch-role">Fase 2 · Acento especial</span>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-color" style="background:#F9F6F0; border-bottom: 0.5px solid #D4C8B0;"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Creme</span>
+        <span class="swatch-hex">#F9F6F0</span>
+        <span class="swatch-role">Background geral da página</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-title">Tipografia</div>
+  <div class="type-row">
+    <div class="type-card">
+      <div class="type-label">Display / Títulos</div>
+      <div class="type-sample-heading">Desinche a barriga em 21 dias.</div>
+      <div class="type-sample-sub">Naturalidade que transforma.</div>
+      <div class="type-meta">Playfair Display · 700 e Italic 400 · Headings, títulos de seção, quote</div>
+    </div>
+    <div class="type-card">
+      <div class="type-label">Corpo / Interface</div>
+      <div style="margin-bottom: 12px;">
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: var(--verde-floresta); text-transform: uppercase; margin-bottom: 8px;">DM Sans · 500</div>
+        <div class="type-sample-body">Um programa baseado em ciência, sem radicalismo. Escuta do corpo, constância e cuidado.</div>
+      </div>
+      <div class="type-sample-ui">PROGRAMA 21 DIAS</div>
+      <div class="type-meta">DM Sans · 400 corpo · 300 light subtítulos · 500 labels e UI</div>
+    </div>
+  </div>
+</section>
+
+<!-- VARIAÇÕES DO LOGO -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-title">Variações da logo</div>
+  <div class="logo-grid">
+    <!-- Versão clara -->
+    <div>
+      <div class="logo-card light">
+        <div class="lc-icon" style="background: #E1F5EE;">
+          <svg width="36" height="40" viewBox="0 0 36 42" fill="none">
+            <path d="M18 2 C26 6, 31 13, 30 21 C29 29, 23 33, 18 35 C13 33, 7 29, 6 21 C5 13, 10 6, 18 2 Z" fill="#6BBF94"/>
+            <line x1="18" y1="5" x2="18" y2="32" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="18" y1="12" x2="12" y2="17" stroke="#2D4A3E" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+            <line x1="18" y1="12" x2="24" y2="17" stroke="#2D4A3E" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+            <ellipse cx="18" cy="37" rx="3" ry="4" fill="#A8D8C0"/>
+          </svg>
+        </div>
+        <div class="lc-brand" style="color: var(--verde-floresta);">Barriga</div>
+        <div class="lc-line"></div>
+        <div class="lc-sub" style="color: var(--verde-menta);">DETOX</div>
+        <div class="lc-tag" style="color: var(--marrom-claro);">Programa 21 Dias</div>
+      </div>
+      <div class="logo-var-label">Versão Clara</div>
+    </div>
+
+    <!-- Versão escura -->
+    <div>
+      <div class="logo-card dark">
+        <div class="lc-icon" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(168,216,192,0.25);">
+          <svg width="36" height="40" viewBox="0 0 36 42" fill="none">
+            <path d="M18 2 C26 6, 31 13, 30 21 C29 29, 23 33, 18 35 C13 33, 7 29, 6 21 C5 13, 10 6, 18 2 Z" fill="#A8D8C0"/>
+            <line x1="18" y1="5" x2="18" y2="32" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="18" y1="12" x2="12" y2="17" stroke="#2D4A3E" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+            <line x1="18" y1="12" x2="24" y2="17" stroke="#2D4A3E" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+            <ellipse cx="18" cy="37" rx="3" ry="4" fill="#6BBF94"/>
+          </svg>
+        </div>
+        <div class="lc-brand" style="color: #F0EAD6;">Barriga</div>
+        <div class="lc-line"></div>
+        <div class="lc-sub" style="color: var(--verde-agua);">DETOX</div>
+        <div class="lc-tag" style="color: rgba(168,216,192,0.5);">Programa 21 Dias</div>
+      </div>
+      <div class="logo-var-label">Versão Escura</div>
+    </div>
+
+    <!-- Versão areia -->
+    <div>
+      <div class="logo-card sand">
+        <div class="lc-icon" style="background: #fff; border: 1px solid #D4C8B0;">
+          <svg width="36" height="40" viewBox="0 0 36 42" fill="none">
+            <path d="M18 2 C26 6, 31 13, 30 21 C29 29, 23 33, 18 35 C13 33, 7 29, 6 21 C5 13, 10 6, 18 2 Z" fill="#6BBF94"/>
+            <line x1="18" y1="5" x2="18" y2="32" stroke="#2D4A3E" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="18" y1="12" x2="12" y2="17" stroke="#2D4A3E" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+            <line x1="18" y1="12" x2="24" y2="17" stroke="#2D4A3E" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+            <ellipse cx="18" cy="37" rx="3" ry="4" fill="#A8D8C0"/>
+          </svg>
+        </div>
+        <div class="lc-brand" style="color: var(--verde-floresta);">Barriga</div>
+        <div class="lc-line"></div>
+        <div class="lc-sub" style="color: #8B6A28;">DETOX</div>
+        <div class="lc-tag" style="color: var(--marrom-medio);">Programa 21 Dias</div>
+      </div>
+      <div class="logo-var-label">Versão Areia (E-book)</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTES UI -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-title">Componentes UI</div>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-label">Botões</div>
+      <div class="btn-primary">Quero Desinchar Agora →</div>
+      <div class="btn-secondary">Saiba Mais</div>
+      <div class="btn-gold">Comprar Agora — R$ 47</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-label">Badges &amp; Fases</div>
+      <div style="margin-bottom: 16px;">
+        <span class="badge badge-green">✓ Sem radicalismo</span>
+        <span class="badge badge-gold">21 dias</span>
+        <span class="badge badge-sand">Baseado em ciência</span>
+      </div>
+      <div class="phase-row">
+        <div class="phase-pill phase-1">Fase 1<br><small style="font-weight:400;">Limpar</small></div>
+        <div class="phase-pill phase-2">Fase 2<br><small style="font-weight:400;">Organizar</small></div>
+        <div class="phase-pill phase-3">Fase 3<br><small style="font-weight:400;">Consolidar</small></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-label">Checklist (componente card)</div>
+      <div class="checklist-item"><div class="check-dot"></div> Comida simples e natural</div>
+      <div class="checklist-item"><div class="check-dot"></div> Ingredientes in natura</div>
+      <div class="checklist-item"><div class="check-dot"></div> Água em quantidade adequada</div>
+      <div class="checklist-item"><div class="check-dot"></div> Mastigação caprichada</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-label">Bloqueios (card alerta)</div>
+      <div style="background: #FFF0EE; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; border-left: 3px solid #E24B4A;">
+        <div style="font-size: 11px; font-weight: 600; color: #A32D2D; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;">✗ Não entram</div>
+        <div style="font-size: 13px; color: #A32D2D;">Açúcar · Ultraprocessados · Glúten · Laticínios</div>
+      </div>
+      <div style="background: #E1F5EE; border-radius: 10px; padding: 14px 16px; border-left: 3px solid #6BBF94;">
+        <div style="font-size: 11px; font-weight: 600; color: var(--verde-floresta); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;">✓ Prioridade</div>
+        <div style="font-size: 13px; color: var(--verde-floresta);">Natural · In natura · Água · Mastigação</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW LANDING PAGE HERO -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-title">Preview — Hero da Landing Page</div>
+  <div class="lp-preview">
+    <div class="lp-hero">
+      <div class="lp-badge">✦ PROGRAMA DE SAÚDE INTESTINAL</div>
+      <h1 class="lp-h1">Desinche a barriga<br>em <span>21 dias</span></h1>
+      <p class="lp-p">Sem radicalismo, sem dietas extremas. Um protocolo baseado em ciência para quem quer se sentir bem de verdade.</p>
+      <a class="lp-cta">Começar Agora — R$ 47</a>
+    </div>
+    <div class="lp-divider"></div>
+    <div class="lp-stats">
+      <div class="lp-stat">
+        <span class="lp-stat-num">21</span>
+        <span class="lp-stat-label">dias de protocolo</span>
+      </div>
+      <div class="lp-stat">
+        <span class="lp-stat-num">3</span>
+        <span class="lp-stat-label">fases progressivas</span>
+      </div>
+      <div class="lp-stat">
+        <span class="lp-stat-num">100%</span>
+        <span class="lp-stat-label">natural e sem restrição absurda</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="guide-footer">
+  <p><strong>Barriga Detox</strong> · Identidade Visual por Claude · Dra. Graciela Morgado</p>
+</footer>
+
+</body>
+</html>

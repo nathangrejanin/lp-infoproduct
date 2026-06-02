@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obrigado pela sua compra | Barriga Detox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ══ RESET ══ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* ══ TOKENS ══ */
+    :root {
+      --verde-floresta: #2D4A3E;
+      --verde-menta: #6BBF94;
+      --verde-agua: #A8D8C0;
+      --verde-claro: #E1F5EE;
+      --dourado: #C8A96E;
+      --dourado-claro: #F0E4C8;
+      --areia: #F9F6F0;
+      --areia-escura: #F0EAD6;
+      --marrom: #4A3728;
+      --marrom-medio: #7A6A5A;
+      --marrom-claro: #9A8A7A;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--areia);
+      color: var(--marrom);
+      line-height: 1.7;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* ══ ANIMATIONS ══ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══ LAYOUT ══ */
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .icon-wrapper {
+      width: 80px;
+      height: 80px;
+      background: var(--verde-floresta);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--dourado);
+      box-shadow: 0 8px 24px rgba(45, 74, 62, 0.15);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 48px);
+      color: var(--verde-floresta);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 18px;
+      color: var(--marrom-medio);
+      max-width: 600px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon-wrapper">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+    </div>
+    <h1>Muito obrigado pela sua compra!</h1>
+    <p>Seu pedido foi confirmado com sucesso. Em breve você receberá todas as informações de acesso no seu e-mail. Seja bem-vinda à sua nova jornada de saúde e bem-estar.</p>
+  </div>
+</body>
+</html>
